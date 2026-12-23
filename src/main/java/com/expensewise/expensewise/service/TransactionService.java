@@ -242,7 +242,7 @@ public class TransactionService {
 	                || !headers.containsKey("Description")) {
 	
 	            throw new IllegalArgumentException(
-	                    "Invalid CSV format. Please use the ExpenseWise CSV template.");
+	                    "Invalid CSV format. Please use the ArthaSetu CSV template.");
 	        }
 	
 	        for (CSVRecord record : parser) {

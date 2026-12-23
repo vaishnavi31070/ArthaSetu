@@ -277,7 +277,7 @@ public class TransactionController {
         );
 
         headers.setContentDispositionFormData(
-                "attachment", "ExpenseWise_Transactions.csv"
+                "attachment", "ArthaSetu_Transactions.csv"
         );
 
         headers.setContentLength(csvBytes.length);

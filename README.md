@@ -1,6 +1,6 @@
-# ExpenseWise – Personal Expense Tracker
+# ArthaSetu – Personal Expense Tracker
 
-ExpenseWise is a web-based personal expense management application developed using Java, Spring Boot, Thymeleaf, and MySQL-compatible TiDB Cloud.
+ArthaSetu is a web-based personal expense management application developed using Java, Spring Boot, Thymeleaf, and MySQL-compatible TiDB Cloud.
 It helps users record, organize, track, and analyze their daily expenses through an interactive dashboard. The application also provides monthly budget tracking, category-wise expense summaries, and transaction management.
 
 ## 🌐 Live Demo
@@ -57,7 +57,7 @@ The application follows a layered architecture:
 5. **Database Layer:** Stores transaction and budget records.
 
 ## 🗄️ Database
-ExpenseWise uses a MySQL-compatible relational database.
+ArthaSetu uses a MySQL-compatible relational database.
 - Local development: MySQL
 - Production deployment: TiDB Cloud
 - ORM: Hibernate
@@ -108,7 +108,7 @@ http://localhost:8080
 ```
 
 ## ☁️ Deployment
-ExpenseWise is deployed using:
+ArthaSetu is deployed using:
 - **Application Hosting:** Render
 - **Database Hosting:** TiDB Cloud
 - **Containerization:** Docker
@@ -158,4 +158,4 @@ expensewise/
 
 If you find this project useful, feel free to explore the repository!
 
-**ExpenseWise – Track Your Expenses, Manage Your Budget.**
+**ArthaSetu – Track Your Expenses, Manage Your Budget.**
