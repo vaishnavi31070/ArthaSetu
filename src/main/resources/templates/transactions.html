@@ -462,7 +462,7 @@
 	</div>
 	
 	
-	<div class="category-summary" th:unless="${filtered or searched}">
+	<div class="category-summary" th:unless="${filtered != null or searched != null}">
 	    <h2>Category-wise Expense Summary</h2>
 
 	    <table>
