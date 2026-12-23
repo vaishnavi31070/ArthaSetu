@@ -190,8 +190,7 @@ public class TransactionService {
         return csv.toString();
     }
 
-    
-
+     @org.springframework.transaction.annotation.Transactional(rollbackFor = Exception.class)
     // Import CSV transactions for the logged-in user
 	public int importTransactionsFromCSV(MultipartFile file)
 	        throws IOException {
@@ -228,7 +227,7 @@ public class TransactionService {
 	                new InputStreamReader(
 	                        file.getInputStream(),
 	                        StandardCharsets.UTF_8));
-	         CSVParser parser = format.parse(reader)) {
+	        CSVParser parser = format.parse(skipBom(reader))) {
 	
 	        // Validate CSV headers
 	        java.util.Map<String, Integer> headers =
@@ -264,7 +263,7 @@ public class TransactionService {
 	                        record.get("Category").trim());
 	
 	                transaction.setDate(
-	                        LocalDate.parse(record.get("Date").trim()));
+	                        parseDate(record.get("Date").trim()));
 	
 	                transaction.setDescription(
 	                        record.get("Description"));
@@ -299,7 +298,23 @@ public class TransactionService {
 	}
 	
 
+    private static BufferedReader skipBom(BufferedReader reader) throws IOException {
+        reader.mark(1);
+        if (reader.read() != '\uFEFF') {
+            reader.reset();
+        }
+        return reader;
+    }
 
+    // Accepts 2026-12-23, 23-12-2026 and 23/12/2026
+    private static LocalDate parseDate(String value) {
+        if (value.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            return LocalDate.parse(value);
+        }
+        return LocalDate.parse(value.replace('/', '-'),
+                java.time.format.DateTimeFormatter.ofPattern("d-M-uuuu")
+                        .withResolverStyle(java.time.format.ResolverStyle.STRICT));
+    }
     // Escape special characters in CSV values
 	private String escapeCSV(String value) {
 
