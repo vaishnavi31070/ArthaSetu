@@ -160,10 +160,18 @@
 
         <label for="category">Category</label>
 
-        <input type="text"
-               id="category"
-               th:field="*{category}"
-               required>
+    <select id="category" th:field="*{category}" required>
+    <option value="">Select a category</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Education">Education</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Bills">Bills</option>
+    <option value="Other">Other</option>
+    <option th:if="${transaction.category != null and transaction.category != '' and !#lists.contains({'Food','Travel','Education','Shopping','Bills','Other'}, transaction.category)}"
+            th:value="${transaction.category}"
+            th:text="${transaction.category}"></option>
+	</select>
 
         <span class="error"
               th:if="${#fields.hasErrors('category')}"
