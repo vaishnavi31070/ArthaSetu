@@ -73,11 +73,11 @@ The database stores transaction details such as ID, title, amount, category, dat
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/vaishnavi31070/expensewise.git
+git clone https://github.com/vaishnavi31070/ArthaSetu.git
 ```
 
 ### 2. Open the project
-Open the cloned `expensewise` folder in Eclipse as an existing Maven project.
+Open the cloned `ArthaSetu` folder in Eclipse as an existing Maven project.
 
 ### 3. Create the database
 Execute the following SQL command in MySQL:
