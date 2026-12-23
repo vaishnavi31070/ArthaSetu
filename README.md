@@ -4,7 +4,7 @@ ArthaSetu is a web-based personal expense management application developed using
 It helps users record, organize, track, and analyze their daily expenses through an interactive dashboard. The application also provides monthly budget tracking, category-wise expense summaries, and transaction management.
 
 ## 🌐 Live Demo
-**Live Application:** https://expensewise-d4yi.onrender.com
+**Live Application:** https://arthasetu-qta5.onrender.com/
 
 ## ✨ Features
 - **Expense Management:** Add, view, edit, and delete transactions.
