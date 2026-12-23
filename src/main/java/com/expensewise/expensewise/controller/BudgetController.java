@@ -28,7 +28,7 @@ public class BudgetController {
             @RequestParam(required = false) Integer year,
             Model model) {
 
-        LocalDate today = LocalDate.now();
+            LocalDate today = LocalDate.now(java.time.ZoneId.of("Asia/Kolkata"));
 
         if (month == null) {
             month = today.getMonthValue();
@@ -46,7 +46,7 @@ public class BudgetController {
         Budget budget = budgetService.getBudget(month, year).orElse(null);
         double spent = budgetService.getMonthlySpending(month, year);
         double budgetAmount = budget == null ? 0.0 : budget.getAmount();
-        double remaining = budgetAmount - spent;
+        double remaining = budget == null ? 0.0 : budgetAmount - spent;
 
         model.addAttribute("month", month);
         model.addAttribute("year", year);
