@@ -25,6 +25,7 @@ public class Transaction {
     private Long id;
 
     @NotBlank(message = "Title is required")
+    @Size(max = 255, message = "Title cannot exceed 255 characters")
     private String title;
 
     @NotNull(message = "Amount is required")
@@ -38,6 +39,7 @@ public class Transaction {
     private LocalDate date;
 
     @Size(max = 500, message = "Description cannot exceed 500 characters")
+    @jakarta.persistence.Column(length = 500)
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
