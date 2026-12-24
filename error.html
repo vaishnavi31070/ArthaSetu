@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Error</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<main class="page narrow">
+    <div class="card empty">
+        <h1>Oops! Something went wrong.</h1>
+
+        <p th:text="${errorMessage}">
+            Something went wrong. Please try again later.
+        </p>
+
+        <a th:href="@{/}">Back to Home</a>
+    </div>
+</main>
+</body>
+</html>

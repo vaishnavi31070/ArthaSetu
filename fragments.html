@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="nav(active)">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/}"><img src="/images/expensewise-logo.png" alt="">ArthaSetu</a>
+        <nav class="links">
+            <a th:href="@{/transactions/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+            <a th:href="@{/transactions}" th:classappend="${active == 'transactions'} ? 'active'">Transactions</a>
+            <a th:href="@{/budget}" th:classappend="${active == 'budget'} ? 'active'">Budget</a>
+            <form th:action="@{/logout}" method="post"><button class="btn secondary small" type="submit">Log out</button></form>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

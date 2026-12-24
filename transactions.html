@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Transactions</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments :: nav('transactions')}"></div>
+<main class="page">
+    <div class="row spread">
+        <div><h1>Transactions</h1><p class="muted">Your recorded expenses.</p></div>
+        <a class="btn" th:href="@{/transactions/add}">+ Add expense</a>
+    </div>
+    <p class="message success"
+       th:if="${successMessage}"
+       th:text="${successMessage}"></p>
+
+    <p class="message error"
+       th:if="${errorMessage}"
+       th:text="${errorMessage}"></p>
+
+	<div class="card stat"><span>Total expenses</span><p>₹ <span th:text="${#numbers.formatDecimal(totalExpenses, 1, 2)}">0.00</span></p></div>
+    <div class="grid"><div class="card">
+	    <h2>Filter Expenses by Date</h2>
+
+	    <form th:action="@{/transactions/filter}" method="get" class="row">
+	        <label for="startDate">Start Date</label>
+	        <input type="date"
+	               id="startDate"
+	               name="startDate"
+	               th:value="${startDate}"
+	               required>
+
+	        <label for="endDate">End Date</label>
+	        <input type="date"
+	               id="endDate"
+	               name="endDate"
+	               th:value="${endDate}"
+	               required>
+
+	        <button class="btn" type="submit">Filter</button>
+
+	        <a th:href="@{/transactions}" class="btn secondary">
+	            Clear Filter
+	        </a>
+	    </form>
+	</div>
+
+	<div class="card">
+
+	    <h2>Search Transactions</h2>
+
+	    <form th:action="@{/transactions/search}" method="get" class="row">
+
+	        <input type="text"
+	               name="keyword"
+	               placeholder="Search by title or category..."
+	               th:value="${keyword}">
+
+	        <button class="btn" type="submit">Search</button>
+
+	        <a th:href="@{/transactions}" class="btn secondary">
+	            Clear Search
+	        </a>
+
+	    </form>
+
+	    <p th:if="${searched}">
+	        Search results for:
+	        <strong th:text="${keyword}"></strong>
+	    </p>
+
+	</div>
+	
+	</div>
+    <div class="card table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="transaction : ${transactions}">
+                <td th:text="${transaction.id}"></td>
+                <td th:text="${transaction.title}"></td>
+                <td class="num" th:text="|₹ ${#numbers.formatDecimal(transaction.amount, 1, 2)}|"></td>
+                <td><span class="tag" th:text="${transaction.category}"></span></td>
+                <td th:text="${transaction.date}"></td>
+                <td th:text="${transaction.description}"></td>
+
+                <td >
+                    <div class="actions">
+                    <a class="btn secondary small"
+                       th:href="@{/transactions/edit/{id}(id=${transaction.id})}">
+                        Edit
+                    </a>
+
+                    <form 
+                          th:action="@{/transactions/delete/{id}(id=${transaction.id})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to delete this expense?');">
+
+                        <button class="btn danger small" type="submit">
+                            Delete
+                        </button>
+                    </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+	    <p class="empty" th:if="${#lists.isEmpty(transactions)}">No transactions found yet.</p>
+    </div>
+<div class="card" th:unless="${filtered != null or searched != null}">
+	    <h2>Category-wise Expense Summary</h2>
+
+	    <div class="table-wrap"><table>
+	        <thead>
+	            <tr>
+	                <th>Category</th>
+	                <th>Total Spent (₹)</th>
+	            </tr>
+	        </thead>
+
+	        <tbody>
+	            <tr th:each="category : ${categoryExpenses}">
+	                <td th:text="${category[0]}"></td>
+	                <td class="num"
+	                    th:text="${#numbers.formatDecimal(category[1], 1, 2)}"></td>
+	            </tr>
+
+	            <tr th:if="${#lists.isEmpty(categoryExpenses)}">
+	                <td colspan="2">No expenses recorded yet.</td>
+	            </tr>
+	        </tbody>
+	    </table></div>
+	</div>
+
+    <div class="card">
+        <h2>Import and export</h2>
+        <div class="row">
+            <form class="row" th:action="@{/transactions/import}" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".csv" aria-label="CSV file" required>
+                <button type="submit" class="btn secondary">Import CSV</button>
+            </form>
+            <a class="btn secondary" th:href="@{/transactions/export}">Export CSV</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Edit Expense</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments :: nav('transactions')}"></div>
+<main class="page narrow">
+
+<div class="card">
+
+    <h1>Edit expense</h1>
+
+    <form th:action="@{/transactions/update/{id}(id=${transaction.id})}"
+          th:object="${transaction}"
+          method="post">
+
+        <label for="title">Title</label>
+
+        <input type="text"
+               id="title"
+               th:field="*{title}"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('title')}"
+              th:errors="*{title}"></span>
+
+
+        <label for="amount">Amount (₹)</label>
+
+        <input type="number"
+               id="amount"
+               th:field="*{amount}"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('amount')}"
+              th:errors="*{amount}"></span>
+
+
+        <label for="category">Category</label>
+
+    <select id="category" th:field="*{category}" required>
+    <option value="">Select a category</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Education">Education</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Bills">Bills</option>
+    <option value="Other">Other</option>
+    <option th:if="${transaction.category != null and transaction.category != '' and !#lists.contains({'Food','Travel','Education','Shopping','Bills','Other'}, transaction.category)}"
+            th:value="${transaction.category}"
+            th:text="${transaction.category}"></option>
+	</select>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('category')}"
+              th:errors="*{category}"></span>
+
+
+        <label for="date">Date</label>
+
+        <input type="date"
+               id="date"
+               th:field="*{date}"
+               required>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('date')}"
+              th:errors="*{date}"></span>
+
+
+        <label for="description">Description</label>
+
+        <textarea id="description"
+                  th:field="*{description}"
+                  rows="3"></textarea>
+
+        <span class="error"
+              th:if="${#fields.hasErrors('description')}"
+              th:errors="*{description}"></span>
+
+
+        <button class="btn block" type="submit">Update Expense</button>
+
+    </form>
+
+    <a th:href="@{/transactions}">Cancel and return to expenses</a>
+
+</div>
+
+</main>
+</body>
+</html>

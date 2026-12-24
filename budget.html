@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Budget</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments :: nav('budget')}"></div>
+<main class="page narrow">
+
+
+    <div class="card">
+        <h1>Monthly Budget Tracker</h1>
+        <p>Set a monthly limit and keep track of your spending.</p>
+
+        <p class="message success"
+           th:if="${message}"
+           th:text="${message}"></p>
+
+        <form th:action="@{/budget}" method="post">
+            <label for="month">Month (1–12)</label>
+            <input type="number" id="month" name="month"
+                   min="1" max="12" required
+                   th:value="${month}">
+
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year"
+                   min="2000" max="2100" required
+                   th:value="${year}">
+
+            <label for="amount">Budget Amount (₹)</label>
+            <input type="number" id="amount" name="amount"
+                   min="0.01" step="0.01" required
+                   placeholder="Enter your monthly budget">
+
+            <button class="btn block" type="submit">Save Monthly Budget</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Budget Summary</h2>
+        <p>
+            Selected period:
+            <strong>
+                <span th:text="${month}"></span> /
+                <span th:text="${year}"></span>
+            </strong>
+        </p>
+
+        <div class="grid">
+            <div class="stat">
+                <span>Monthly Budget</span>
+                <p>₹<span th:text="${#numbers.formatDecimal(budgetAmount, 1, 2)}"></span></p>
+            </div>
+
+            <div class="stat">
+                <span>Total Spent</span>
+                <p>₹<span th:text="${#numbers.formatDecimal(spent, 1, 2)}"></span></p>
+            </div>
+
+            <div class="stat">
+                <span th:text="${remaining < 0 ? 'Amount Over Budget' : 'Remaining Budget'}">Remaining Budget</span>
+                <p>₹<span th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(remaining), 1, 2)}"></span></p>
+            </div>
+        </div>
+
+        <div th:if="${budgetSet}">
+            <p>
+                Budget used:
+                <strong>
+                    <span th:text="${#numbers.formatDecimal(budgetAmount > 0 ? (spent / budgetAmount * 100) : 0, 1, 1)}"></span>%
+                </strong>
+            </p>
+
+            <div class="progress">
+                <div
+                     th:style="|width: ${budgetAmount > 0 ? (spent / budgetAmount * 100 > 100 ? 100 : (spent / budgetAmount * 100 < 0 ? 0 : spent / budgetAmount * 100)) : 0}%;|">
+                </div>
+            </div>
+
+            <div class="message warning" th:if="${overBudget}">
+                <strong>Budget exceeded!</strong>
+                Your spending is higher than your monthly budget.
+            </div>
+
+            <div class="message success" th:if="${!overBudget}">
+                You're within your monthly budget. Keep it up!
+            </div>
+        </div>
+
+        <p th:unless="${budgetSet}">
+            No budget has been set for this month yet. Enter an amount above to get started.
+        </p>
+    </div>
+
+    </main>
+</body>
+</html>

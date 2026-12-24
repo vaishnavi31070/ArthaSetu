@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Dashboard</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments :: nav('dashboard')}"></div>
+<main class="page">
+    <div class="row spread">
+        <div><h1>Dashboard</h1><p class="muted">Your spending at a glance.</p></div>
+        <a class="btn" th:href="@{/transactions/add}">+ Add expense</a>
+    </div>
+    <div class="grid">
+        <div class="card stat"><span>Total expenses</span><p>₹ <span th:text="${#numbers.formatDecimal(totalExpenses, 1, 2)}" style="font:inherit;color:inherit">0.00</span></p></div>
+        <div class="card stat"><span>Transactions</span><p th:text="${transactionCount}">0</p></div>
+        <div class="card stat"><span>Average expense</span><p>₹ <span th:text="${#numbers.formatDecimal(averageExpense, 1, 2)}" style="font:inherit;color:inherit">0.00</span></p></div>
+    </div>
+    <div class="grid">
+        <div class="card"><h2>Monthly trend</h2><div class="chart"><canvas id="monthlyTrendChart"></canvas></div>
+            <p class="muted" th:if="${#lists.isEmpty(monthlyExpenses)}">No monthly expense data yet.</p></div>
+        <div class="card"><h2>By category</h2><div class="chart"><canvas id="categoryChart"></canvas></div>
+            <p class="muted" th:if="${#lists.isEmpty(categoryExpenses)}">No category data yet.</p></div>
+    </div>
+    <div class="card"><h2>Monthly summary</h2><div class="table-wrap"><table>
+
+		        <thead>
+		            <tr>
+		                <th>Year</th>
+		                <th>Month</th>
+		                <th>Total Expenses (₹)</th>
+		            </tr>
+		        </thead>
+
+		        <tbody>
+
+		            <tr th:each="expense : ${monthlyExpenses}">
+
+		                <td th:text="${expense[0]}">2026</td>
+
+		                <td th:text="${expense[1]}">10</td>
+
+		                <td>
+		                    ₹ <span th:text="${#numbers.formatDecimal(expense[2], 1, 2)}">0.00</span>
+		                </td>
+
+		            </tr>
+
+		            <tr th:if="${#lists.isEmpty(monthlyExpenses)}">
+		                <td colspan="3" class="empty">
+		                    No monthly expense data available yet.
+		                </td>
+		            </tr>
+
+		        </tbody>
+
+		    </table></div></div>
+</main>
+<script th:inline="javascript">
+	    const categoryData = /*[[${categoryExpenses}]]*/ [];
+
+	    const categoryLabels = categoryData.map(item => item[0]);
+	    const categoryAmounts = categoryData.map(item => Number(item[1]));
+
+	    const chartCanvas = document.getElementById('categoryChart');
+
+	    if (chartCanvas && categoryLabels.length > 0) {
+	        new Chart(chartCanvas, {
+	            type: 'doughnut',
+	            data: {
+	                labels: categoryLabels,
+	                datasets: [{
+	                    label: 'Total Expenses',
+	                    data: categoryAmounts,
+	                    borderWidth: 2,
+	                    backgroundColor: ['#4f46e5','#06b6d4','#10b981','#f59e0b','#f43f5e','#8b5cf6','#64748b']
+	                }]
+	            },
+	            options: {
+	                responsive: true,
+					maintainAspectRatio: false,
+	                plugins: {
+	                    legend: {
+	                        position: 'bottom'
+	                    },
+	                    tooltip: {
+	                        callbacks: {
+	                            label: function(context) {
+	                                return context.label + ': ₹' +
+	                                    context.parsed.toFixed(2);
+	                            }
+	                        }
+	                    }
+	                }
+	            }
+	        });
+	    }
+		
+		const monthlyData = /*[[${monthlyExpenses}]]*/ [];
+
+		const monthlyLabels = monthlyData.map(item => {
+		    const year = item[0];
+		    const month = String(item[1]).padStart(2, '0');
+
+		    return `${month}/${year}`;
+		});
+
+		const monthlyAmounts = monthlyData.map(item => Number(item[2]));
+
+		const monthlyCanvas = document.getElementById('monthlyTrendChart');
+
+		if (monthlyCanvas && monthlyLabels.length > 0) {
+		    new Chart(monthlyCanvas, {
+		        type: 'bar',
+
+		        data: {
+		            labels: monthlyLabels,
+		            datasets: [{
+		                label: 'Monthly Expenses (₹)',
+		                data: monthlyAmounts,
+		                backgroundColor: '#4f46e5',
+		                borderRadius: 8,
+		                maxBarThickness: 48
+		            }]
+		        },
+
+		        options: {
+		            responsive: true,
+					maintainAspectRatio: false,
+		            scales: {
+		                y: {
+		                    beginAtZero: true,
+		                    title: {
+		                        display: true,
+		                        text: 'Amount (₹)'
+		                    }
+		                },
+
+		                x: {
+		                    title: {
+		                        display: true,
+		                        text: 'Month'
+		                    }
+		                }
+		            },
+
+		            plugins: {
+		                legend: {
+		                    display: true,
+		                    position: 'bottom'
+		                }
+		            }
+		        }
+		    });
+		}
+	</script>
+	
+
+
+</body>
+</html>

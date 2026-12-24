@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthaSetu - Home</title>
+    <link rel="icon" type="image/png" href="/images/expensewise-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+    <a class="brand" th:href="@{/}"><img src="/images/expensewise-logo.png" alt="">ArthaSetu</a>
+    <nav class="links"><a th:href="@{/login}">Log in</a><a th:href="@{/register}">Create account</a></nav>
+</div></header>
+<main class="page">
+    <section class="hero">
+        <h1>Know where your money goes</h1>
+        <p>Track daily expenses, set a monthly budget and see your spending at a glance.</p>
+        <div class="row"><a class="btn" th:href="@{/register}">Get started</a><a class="btn secondary" th:href="@{/login}">Log in</a></div>
+    </section>
+    <section class="grid">
+        <div class="card"><h2>💳 Expense management</h2><p class="muted">Add, edit and delete your daily transactions in one place.</p><a th:href="@{/transactions}">View transactions →</a></div>
+        <div class="card"><h2>📊 Dashboard</h2><p class="muted">See totals, category-wise spending and monthly trends.</p><a th:href="@{/transactions/dashboard}">View dashboard →</a></div>
+        <div class="card"><h2>🎯 Monthly budget</h2><p class="muted">Set a spending limit and track what remains.</p><a th:href="@{/budget}">Manage budget →</a></div>
+    </section>
+</main>
+</body>
+</html>
